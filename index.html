@@ -14,7 +14,7 @@
   </header>
   <main id="contenido" tabindex="-1">
     <h1>La información visual, al alcance de todos</h1>
-    <p>Carga una imagen. Pronto podrás obtener descripciones para leer, escuchar o usar en tu página web.</p>
+    <p>Carga una imagen. Después obtendrás descripciones para leer, escuchar o usar en tu página web.</p>
     <section aria-labelledby="analizador">
       <h2 id="analizador">Analizador de imágenes</h2>
       <div id="zona" class="zona">
@@ -44,8 +44,27 @@
       <textarea id="contexto" rows="3" maxlength="500"></textarea>
       <button type="button" id="analizar">Analizar imagen</button>
     </section>
+    <p>Al analizar, la imagen se envía a Google Gemini. No subas datos personales o sensibles.</p>
+    <section id="resultados" aria-labelledby="titulo-resultados" hidden>
+      <h2 id="titulo-resultados" tabindex="-1">Resultados</h2>
+      <p>La IA puede equivocarse. Revisa el contenido antes de usarlo.</p>
+      <p id="advertencias"></p>
+      <label for="alt">Texto alternativo corto (puedes editarlo)</label>
+      <textarea id="alt" rows="2"></textarea>
+      <button type="button" data-copiar="alt">Copiar texto alternativo</button>
+      <label for="descripcion">Descripción detallada</label>
+      <textarea id="descripcion" rows="6"></textarea>
+      <button type="button" data-copiar="descripcion">Copiar descripción</button>
+      <label for="ocr">Texto extraído</label>
+      <textarea id="ocr" rows="4"></textarea>
+      <button type="button" data-copiar="ocr">Copiar texto extraído</button>
+      <label for="html">Código HTML</label>
+      <textarea id="html" rows="3" readonly></textarea>
+      <button type="button" data-copiar="html">Copiar código HTML</button>
+      <p id="copiado" role="status"></p>
+    </section>
     <section aria-labelledby="como">
-      <h2 id="como">Cómo funcionará</h2>
+      <h2 id="como">Cómo funciona</h2>
       <ol>
         <li>Cargas una imagen.</li>
         <li>Indicas su propósito y el nivel de detalle.</li>

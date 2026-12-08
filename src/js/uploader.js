@@ -30,6 +30,7 @@ async function validar(archivo) {
 
 function limpiar() {
   turno++;
+  document.dispatchEvent(new Event('imagen-cambiada'));
   seleccionada = null;
   if (url) URL.revokeObjectURL(url);
   url = null;
@@ -80,11 +81,4 @@ export function iniciarCarga() {
   });
 
   document.addEventListener('paste', (e) => cargar(e.clipboardData?.files[0]));
-
-  $('analizar').addEventListener('click', () => {
-    $('error').textContent = seleccionada ? '' : 'Selecciona una imagen para comenzar.';
-    $('aviso').textContent = seleccionada
-      ? 'La imagen está lista. El análisis con IA se conectará en la siguiente fase.'
-      : '';
-  });
 }

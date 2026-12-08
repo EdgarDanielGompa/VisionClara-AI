@@ -1,3 +1,4 @@
+import { iniciarAnalisis } from './analysis.js';
 import { iniciarCarga } from './uploader.js';
 
 const boton = document.querySelector('#contraste');
@@ -19,4 +20,5 @@ async function comprobarServidor() {
 }
 
 iniciarCarga();
+iniciarAnalisis();
 comprobarServidor();
