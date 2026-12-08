@@ -1,3 +1,5 @@
+import { iniciarCarga } from './uploader.js';
+
 const boton = document.querySelector('#contraste');
 const estado = document.querySelector('#estado');
 
@@ -16,4 +18,5 @@ async function comprobarServidor() {
   }
 }
 
+iniciarCarga();
 comprobarServidor();
