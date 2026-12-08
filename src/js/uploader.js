@@ -1,4 +1,4 @@
-const MAXIMO = 5 * 1024 * 1024;
+const MAXIMO = 4 * 1024 * 1024;
 const $ = (id) => document.getElementById(id);
 
 let seleccionada = null;
@@ -18,7 +18,7 @@ async function tipoReal(archivo) {
 }
 
 async function validar(archivo) {
-  if (archivo.size > MAXIMO) return 'La imagen supera los 5 MB. Elige una más ligera.';
+  if (archivo.size > MAXIMO) return 'La imagen supera los 4 MB. Elige una más ligera.';
   if (!(await tipoReal(archivo))) return 'Formato no compatible. Usa JPG, PNG o WEBP.';
   try {
     (await createImageBitmap(archivo)).close();

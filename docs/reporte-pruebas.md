@@ -7,7 +7,7 @@
 | axe-core, alto contraste con resultados | Sin violaciones |
 | Analizar sin imagen | Correcto |
 | Archivo con formato falso | Rechazado |
-| Archivo mayor a 5 MB | Rechazado |
+| Archivo mayor a 4 MB | Rechazado |
 | Lógica de dictado y comandos (analizar, contraste) | Correcto con voz simulada |
 | Escape de comillas en el HTML generado | Correcto |
 | Registro en historial | Correcto |
@@ -21,7 +21,7 @@
 | Análisis con Gemini | Funciona |
 | Escuchar, pausar y reanudar | Funciona |
 | Alto contraste | Funciona |
-| Dictado y comandos con micrófono real | Falló en la fase 4; pendiente de repetir |
+| Dictado y comandos con micrófono real | Funciona en Google Chrome |
 | Navegación solo con teclado | Pendiente |
 | Lector de pantalla (NVDA o VoiceOver) | Pendiente |
 | Lighthouse | Pendiente |

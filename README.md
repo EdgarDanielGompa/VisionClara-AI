@@ -1,4 +1,32 @@
 # VisiónClara AI
+Aplicación web que genera texto alternativo, descripción detallada, texto extraído (OCR) y código HTML a partir de una imagen. Proyecto académico.
+
+## Tecnologías y arquitectura
+Navegador (HTML, CSS, JavaScript, Vite, Web Speech API) → `POST /api/analizar` (Express, Multer) → Gemini (`@google/genai`).
+La API Key solo existe en el servidor. Las imágenes se procesan en memoria y no se guardan.
+
+## Desarrollo
+    npm install
+    cp -n .env.example .env   # escribe tu GEMINI_API_KEY
+    npm run dev               # puerto 5173
+
+## Despliegue en Vercel
+1. Importa el repositorio (preset Vite, directorio raíz `./`).
+2. En Environment Variables agrega `GEMINI_API_KEY` (y opcionalmente `GEMINI_MODEL`).
+3. Despliega. Si cambias una variable, vuelve a desplegar.
+4. Comprueba `/api/health`: debe indicar `"gemini": true`.
+
+## Limitaciones
+- Imágenes JPG, PNG o WEBP de hasta 4 MB.
+- La IA puede equivocarse; revisa cada resultado.
+- El reconocimiento de voz depende del navegador (probado por el autor en Chrome).
+- El límite de solicitudes es por instancia del servidor, no global.
+- No certifica el cumplimiento de WCAG.
+
+## Conclusiones
+Pendiente: redactar a partir de `docs/reporte-pruebas.md`.
+
+# VisiónClara AI
 
 Fase 1: estructura base (frontend con Vite y API con Express).
 
