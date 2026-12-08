@@ -1,0 +1,12 @@
+:root { --fondo: #ddf4e7; --texto: #0b2338; --acento: #124170; --sobre-acento: #fff; --foco: #26667f; }
+:root.alto-contraste { --fondo: #000; --texto: #fff; --acento: #ff0; --sobre-acento: #000; --foco: #0ff; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fondo); color: var(--texto); font: 1.125rem/1.6 system-ui, sans-serif; }
+header, main { max-width: 44rem; margin: 0 auto; padding: 1rem 1.25rem; }
+header { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; border-bottom: 3px solid var(--acento); }
+.marca { font-weight: 700; margin: 0; }
+h1 { color: var(--acento); font-size: clamp(1.8rem, 6vw, 2.75rem); line-height: 1.15; }
+button { min-height: 44px; padding: .5rem 1rem; font: inherit; background: var(--acento); color: var(--sobre-acento); border: 0; border-radius: .4rem; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+.saltar { position: absolute; left: -999px; color: var(--acento); }
+.saltar:focus { left: 1rem; top: .5rem; background: var(--fondo); padding: .5rem; }
