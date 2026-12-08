@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VisiónClara AI</title>
+  <link rel="stylesheet" href="/src/css/styles.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header>
+    <p class="marca">VisiónClara AI</p>
+    <button type="button" id="contraste" aria-pressed="false">Alto contraste</button>
+  </header>
+  <main id="contenido" tabindex="-1">
+    <h1>La información visual, al alcance de todos</h1>
+    <p>Carga una imagen. Pronto podrás obtener descripciones para leer, escuchar o usar en tu página web.</p>
+    <section aria-labelledby="analizador">
+      <h2 id="analizador">Analizador de imágenes</h2>
+      <div id="zona" class="zona">
+        <label for="archivo">Elige una imagen</label>
+        <p id="ayuda">JPG, PNG o WEBP de hasta 5 MB. También puedes arrastrarla aquí o pegarla con Ctrl+V.</p>
+        <input type="file" id="archivo" accept="image/jpeg,image/png,image/webp" aria-describedby="ayuda">
+      </div>
+      <p id="error" class="error" role="alert"></p>
+      <p id="aviso" role="status"></p>
+      <figure id="vista" hidden>
+        <img id="imagen" alt="">
+        <figcaption id="datos"></figcaption>
+        <button type="button" id="quitar">Quitar imagen</button>
+      </figure>
+      <label for="proposito">Propósito de la imagen</label>
+      <select id="proposito">
+        <option>Fotografía</option><option>Material educativo</option><option>Documento o cartel</option>
+        <option>Infografía</option><option>Gráfica o diagrama</option><option>Captura de pantalla</option><option>Otro</option>
+      </select>
+      <fieldset>
+        <legend>Nivel de detalle</legend>
+        <label><input type="radio" name="detalle" value="breve"> Breve</label>
+        <label><input type="radio" name="detalle" value="estandar" checked> Estándar</label>
+        <label><input type="radio" name="detalle" value="detallado"> Detallado</label>
+      </fieldset>
+      <label for="contexto">Contexto adicional (opcional)</label>
+      <textarea id="contexto" rows="3" maxlength="500"></textarea>
+      <button type="button" id="analizar">Analizar imagen</button>
+    </section>
+    <section aria-labelledby="como">
+      <h2 id="como">Cómo funcionará</h2>
+      <ol>
+        <li>Cargas una imagen.</li>
+        <li>Indicas su propósito y el nivel de detalle.</li>
+        <li>La inteligencia artificial genera las descripciones.</li>
+        <li>Revisas, escuchas o copias el resultado.</li>
+      </ol>
+    </section>
+    <p id="estado" role="status">Comprobando el servidor…</p>
+  </main>
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>
