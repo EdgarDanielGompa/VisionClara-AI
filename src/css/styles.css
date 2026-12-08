@@ -21,3 +21,8 @@ figure { margin: 1rem 0; }
 figure img { display: block; max-width: 100%; max-height: 20rem; margin-bottom: .5rem; }
 .error { font-weight: 700; border-left: .4rem solid currentColor; padding-left: .75rem; }
 .error:empty { display: none; }
+nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+nav a { color: var(--acento); }
+button { margin: .25rem .25rem .25rem 0; }
+button[aria-pressed="true"] { text-decoration: underline; border: 3px solid var(--foco); }
+button:disabled { opacity: .5; cursor: not-allowed; }

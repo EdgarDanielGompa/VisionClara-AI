@@ -1,4 +1,5 @@
 import { pedirAnalisis } from './api.js';
+import { detenerLectura } from './speech.js';
 import { obtenerImagen } from './uploader.js';
 
 const $ = (id) => document.getElementById(id);
@@ -12,6 +13,24 @@ function reiniciar() {
   control = null;
   $('resultados').hidden = true;
   $('analizar').removeAttribute('aria-disabled');
+}
+
+function pintar(r) {
+  detenerLectura();
+  $('alt').value = r.alt_corto;
+  $('descripcion').value = r.descripcion_detallada;
+  $('ocr').value = r.texto_ocr;
+  $('advertencias').textContent = r.advertencias.length ? `Advertencias: ${r.advertencias.join(' ')}` : '';
+  actualizarHtml();
+  $('resultados').hidden = false;
+  $('titulo-resultados').focus();
+}
+
+export function mostrarResultado(r) {
+  reiniciar();
+  $('error').textContent = '';
+  $('aviso').textContent = 'Resultado del historial.';
+  pintar(r);
 }
 
 async function analizar() {
@@ -33,14 +52,9 @@ async function analizar() {
   try {
     const r = await pedirAnalisis(datos, actual.signal);
     if (actual.signal.aborted) return;
-    $('alt').value = r.alt_corto;
-    $('descripcion').value = r.descripcion_detallada;
-    $('ocr').value = r.texto_ocr;
-    $('advertencias').textContent = r.advertencias.length ? `Advertencias: ${r.advertencias.join(' ')}` : '';
-    actualizarHtml();
-    $('resultados').hidden = false;
+    pintar(r);
+    document.dispatchEvent(new CustomEvent('analisis-completado', { detail: { nombre: imagen.name, resultado: r } }));
     $('aviso').textContent = 'Análisis completado.';
-    $('titulo-resultados').focus();
   } catch (e) {
     if (actual.signal.aborted) return;
     $('aviso').textContent = '';

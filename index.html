@@ -10,7 +10,13 @@
   <a class="saltar" href="#contenido">Saltar al contenido</a>
   <header>
     <p class="marca">VisiónClara AI</p>
+    <nav aria-label="Secciones">
+      <a href="#analizador">Analizador</a> <a href="#titulo-historial">Historial</a> <a href="#como">Cómo funciona</a> <a href="#acerca">Acerca de</a>
+    </nav>
     <button type="button" id="contraste" aria-pressed="false">Alto contraste</button>
+    <label>Tamaño de texto
+      <select id="tamano"><option value="100">Normal</option><option value="125">Grande</option><option value="150">Muy grande</option></select>
+    </label>
   </header>
   <main id="contenido" tabindex="-1">
     <h1>La información visual, al alcance de todos</h1>
@@ -42,6 +48,10 @@
       </fieldset>
       <label for="contexto">Contexto adicional (opcional)</label>
       <textarea id="contexto" rows="3" maxlength="500"></textarea>
+      <button type="button" id="dictar" aria-pressed="false">Dictar contexto</button>
+      <button type="button" id="comando" aria-pressed="false">Comando de voz</button>
+      <p>Comandos: analizar, leer descripción, detener, contraste, quitar imagen. Tu navegador puede enviar el audio a un servicio externo.</p>
+      <p id="voz-estado" role="status"></p>
       <button type="button" id="analizar">Analizar imagen</button>
     </section>
     <p>Al analizar, la imagen se envía a Google Gemini. No subas datos personales o sensibles.</p>
@@ -51,17 +61,28 @@
       <p id="advertencias"></p>
       <label for="alt">Texto alternativo corto (puedes editarlo)</label>
       <textarea id="alt" rows="2"></textarea>
+      <button type="button" data-leer="alt">Escuchar texto alternativo</button>
       <button type="button" data-copiar="alt">Copiar texto alternativo</button>
       <label for="descripcion">Descripción detallada</label>
       <textarea id="descripcion" rows="6"></textarea>
+      <button type="button" data-leer="descripcion">Escuchar descripción</button>
       <button type="button" data-copiar="descripcion">Copiar descripción</button>
       <label for="ocr">Texto extraído</label>
       <textarea id="ocr" rows="4"></textarea>
+      <button type="button" data-leer="ocr">Escuchar texto extraído</button>
       <button type="button" data-copiar="ocr">Copiar texto extraído</button>
       <label for="html">Código HTML</label>
       <textarea id="html" rows="3" readonly></textarea>
       <button type="button" data-copiar="html">Copiar código HTML</button>
+      <p><button type="button" id="pausar">Pausar lectura</button>
+      <button type="button" id="detener">Detener lectura</button></p>
       <p id="copiado" role="status"></p>
+    </section>
+    <section aria-labelledby="titulo-historial">
+      <h2 id="titulo-historial" tabindex="-1">Historial de la sesión</h2>
+      <p id="vacio">Todavía no hay análisis.</p>
+      <ul id="lista"></ul>
+      <p id="historial-estado" role="status"></p>
     </section>
     <section aria-labelledby="como">
       <h2 id="como">Cómo funciona</h2>
@@ -71,6 +92,10 @@
         <li>La inteligencia artificial genera las descripciones.</li>
         <li>Revisas, escuchas o copias el resultado.</li>
       </ol>
+    </section>
+    <section aria-labelledby="acerca">
+      <h2 id="acerca">Acerca de</h2>
+      <p>VisiónClara AI es un proyecto académico de apoyo a la accesibilidad. Usa Gemini para analizar imágenes y las funciones de voz del navegador. No certifica el cumplimiento de WCAG.</p>
     </section>
     <p id="estado" role="status">Comprobando el servidor…</p>
   </main>
